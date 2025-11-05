@@ -1,0 +1,40 @@
+ALGORITHM algorithm_name
+VAR
+A :  : ARRAY[1..4]OF INTERGER = {3,1,7,9}//Le premier tableau à 4 éléments
+    B : ARRAY[1..5]OF INTERGER = {2,4,1,9,3} //Le deuxième tableau à 5 éléments
+i, j, sum : INTERGER :// Compteur dela boucle
+found : BOOLEAN : // Variable booléenne pour indiquer si un élément est trouvéVérification pour trouver l'élément distinct
+BEGIN
+    sum := 0 // Initialisation de la somme
+    // 1; trouver les éléments dans A qui ne sont pas dans B
+    i := 1;
+    REPEAT
+    found:= FALSE : // on suppose que l'élément dans A et qui sont pas dans B
+    j := 1
+    REPEAT
+    //Véririfier si l'élémentexiste dans B
+        IF A[i] = B[j] THEN
+            found := TRUE // L'élément est trouvé dans B
+        END_IF
+        j := j + 1
+    UNTIL (found = TRUE) OR (j > 5) // Fin de la boucle interne
+    // Si l'élément n'est pas trouvé dans B, l'ajouter à la somme
+    IF found = FALSE THEN
+        sum := sum + A[i]
+        END_IF
+    i := i + 1
+    UNTIL i > 4 // Fin de la boucle externe
+    i := i + 1
+    until i > 4 // Fin de la boucle externe
+    //Trouver les éléments qui sont dans B et pas dans A
+    i := I + 1
+    REPEAT
+      found := FALSE // on suppose que l'élément dans B n'est pas dans A
+    j := 1
+    REPEAT
+        //Véririfier si l'élément existe dans A
+        IF B[i] = A[j] THEN
+            found := TRUE // L'élément est trouvé dans A
+        END_IF
+        j := j + 1
+    UNTIL (found = TRUE) OR (j > 4) // Fin de la boucle interne
